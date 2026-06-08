@@ -1,0 +1,40 @@
+<div class="app-layout">
+  <!-- Premium Header -->
+  <header class="app-header glass-panel">
+    <div class="container header-container">
+      <div class="brand">
+        <div class="logo-icon">📊</div>
+        <h1>Employee<span class="highlight">Dashboard</span></h1>
+      </div>
+      <div class="user-profile">
+        <div class="avatar-sm">A</div>
+        <span>Admin User</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content container">
+    <div class="dashboard-header">
+      <div>
+        <h2 class="section-title">Overview</h2>
+        <p class="section-subtitle">Monitor employee metrics and records.</p>
+      </div>
+    </div>
+
+    <!-- Dashboard Cards Component -->
+    <app-dashboard-cards [employees]="allEmployees"></app-dashboard-cards>
+
+    <!-- Table Section -->
+    <section class="table-section">
+      <div class="table-header">
+        <h3>Employee Directory</h3>
+        <!-- Search Bar Component -->
+        <app-search-bar (search)="onSearch($event)"></app-search-bar>
+      </div>
+
+      <!-- Employee Table Component -->
+      <app-employee-table [employees]="filteredEmployees"></app-employee-table>
+    </section>
+  </main>
+</div>

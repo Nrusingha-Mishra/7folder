@@ -1,0 +1,49 @@
+<main class="app-container">
+  <div class="form-card">
+    <h1 class="title">User Registration Form</h1>
+    
+    <form class="registration-form">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" [(ngModel)]="user.name" class="form-control" placeholder="Enter your name">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" [(ngModel)]="user.email" class="form-control" placeholder="Enter your email">
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" [(ngModel)]="user.age" class="form-control" placeholder="Enter your age">
+      </div>
+
+      <div class="form-group">
+        <label for="course">Course:</label>
+        <select id="course" name="course" [(ngModel)]="user.course" class="form-control">
+          <option value="" disabled selected>Select a course</option>
+          <option value="Angular">Angular</option>
+          <option value="React">React</option>
+          <option value="Vue">Vue</option>
+          <option value="Node.js">Node.js</option>
+        </select>
+      </div>
+    </form>
+  </div>
+
+  <div class="output-card" *ngIf="user.name || user.email || user.age || user.course">
+    <h2>Dynamic Data Display</h2>
+    <div class="detail-item">
+      <span class="label">Name:</span> <span class="value">{{ user.name }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="label">Email:</span> <span class="value">{{ user.email }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="label">Age:</span> <span class="value">{{ user.age }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="label">Course:</span> <span class="value">{{ user.course }}</span>
+    </div>
+  </div>
+</main>

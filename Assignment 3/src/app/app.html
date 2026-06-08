@@ -1,0 +1,30 @@
+<main class="app-container">
+  <div class="directory-card">
+    <h1 class="title">Employee Directory</h1>
+    
+    <div class="actions">
+      <button (click)="loadEmployees()" class="btn btn-primary" [disabled]="employees.length > 0">Load Employees</button>
+      <button (click)="clearEmployees()" class="btn btn-danger" [disabled]="employees.length === 0">Clear List</button>
+    </div>
+
+    <!-- Structural Directive: *ngIf -->
+    <div *ngIf="employees.length === 0" class="empty-state">
+      No Employees Available
+    </div>
+
+    <!-- Structural Directive: *ngIf and *ngFor -->
+    <div *ngIf="employees.length > 0" class="employee-list">
+      <div class="list-header">
+        <span>ID</span>
+        <span>Name</span>
+        <span>Department</span>
+      </div>
+      
+      <div class="list-item" *ngFor="let employee of employees">
+        <span class="id-badge">#{{ employee.id }}</span>
+        <span class="name">{{ employee.name }}</span>
+        <span class="department-badge">{{ employee.department }}</span>
+      </div>
+    </div>
+  </div>
+</main>

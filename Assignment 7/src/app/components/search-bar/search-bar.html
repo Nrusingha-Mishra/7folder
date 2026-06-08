@@ -1,0 +1,10 @@
+<div class="search-container glass-panel">
+  <div class="search-icon">🔍</div>
+  <input 
+    type="text" 
+    class="search-input" 
+    placeholder="Search employees by name..." 
+    [(ngModel)]="searchTerm" 
+    (ngModelChange)="onSearchChange()"
+  >
+</div>

@@ -1,0 +1,46 @@
+<div class="table-card glass-panel">
+  <div class="table-responsive">
+    <table class="employee-table">
+      <thead>
+        <tr>
+          <th>Employee Name</th>
+          <th>Department</th>
+          <th>Status</th>
+          <th>Salary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of employees">
+          <td>
+            <div class="emp-name">
+              <div class="avatar">{{ emp.name.charAt(0) }}</div>
+              <span>{{ emp.name }}</span>
+            </div>
+          </td>
+          <td>
+            <span class="dept-badge" [ngClass]="emp.department.toLowerCase()">
+              {{ emp.department }}
+            </span>
+          </td>
+          <td>
+            <span class="status-indicator" [class.active]="emp.isActive">
+              {{ emp.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td class="salary-col">
+            {{ emp.salary | currency:'USD':'symbol':'1.0-0' }}
+          </td>
+        </tr>
+        
+        <tr *ngIf="employees.length === 0">
+          <td colspan="4" class="empty-state">
+            <div class="empty-content">
+              <div class="empty-icon">🔍</div>
+              <p>No employees match your search criteria.</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

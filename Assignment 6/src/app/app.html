@@ -1,0 +1,39 @@
+<div class="app-layout">
+  <!-- Premium Header -->
+  <header class="app-header glass-panel">
+    <div class="container header-container">
+      <div class="brand">
+        <div class="logo-icon">🎓</div>
+        <h1>Student<span class="highlight">Manager</span></h1>
+      </div>
+      <button class="btn btn-primary" (click)="openForm()" *ngIf="!showForm">
+        <span>+</span> Add Student
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content container">
+    
+    <div class="layout-grid" [class.form-open]="showForm">
+      
+      <!-- Student List Section -->
+      <section class="list-section">
+        <div class="section-header">
+          <h2>Enrolled Students</h2>
+          <p>Manage and view all student records.</p>
+        </div>
+        <app-student-list (editStudent)="handleEdit($event)"></app-student-list>
+      </section>
+
+      <!-- Student Form Overlay / Sidebar -->
+      <aside class="form-sidebar" *ngIf="showForm">
+        <app-student-form 
+          [studentToEdit]="selectedStudent" 
+          (formClosed)="closeForm()">
+        </app-student-form>
+      </aside>
+
+    </div>
+  </main>
+</div>

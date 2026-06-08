@@ -1,0 +1,47 @@
+<div class="list-card glass-panel">
+  <div class="table-responsive">
+    <table class="student-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Course</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of students$ | async">
+          <td>
+            <div class="student-name">
+              <div class="avatar">{{ student.name.charAt(0) }}</div>
+              <span>{{ student.name }}</span>
+            </div>
+          </td>
+          <td>{{ student.email }}</td>
+          <td>
+            <span class="course-badge">{{ student.course }}</span>
+          </td>
+          <td class="actions-col">
+            <button class="btn-icon btn-edit" (click)="onEdit(student)" aria-label="Edit">
+              ✏️
+            </button>
+            <button class="btn-icon btn-delete" (click)="onDelete(student.id)" aria-label="Delete">
+              🗑️
+            </button>
+          </td>
+        </tr>
+        
+        <!-- Empty State -->
+        <tr *ngIf="(students$ | async)?.length === 0">
+          <td colspan="4" class="empty-state">
+            <div class="empty-content">
+              <div class="empty-icon">📂</div>
+              <h4>No students found</h4>
+              <p>Add a new student to see them listed here.</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
